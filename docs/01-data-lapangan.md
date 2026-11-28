@@ -205,37 +205,11 @@ Kutipan langsung: "`Karena gk dikumpulin dulu dan sistemnya pesan langsung antar
 
 Kutipan langsung: "`Gk ada aplikasi atau form khusus, pokoknya chat manual aja kalau galon di rumah sudah mulai menipis atau habi`"
 
-### 5.3B Transaksi (hapus bagian ini kalau memakai Jalur A)
-
-Ganti judul kolom sesuai kasusmu. Minimal 5 kolom; tambah kolom kalau perlu.
-
-| Kode | `<kolom 1>` | `<kolom 2>` | `<kolom 3>` | `<kolom 4>` | `<kolom 5>` |
-|---|---|---|---|---|---|
-| T01 | | | | | |
-| T02 | | | | | |
-| T03 | | | | | |
-| T04 | | | | | |
-| T05 | | | | | |
-| T06 | | | | | |
-| T07 | | | | | |
-| T08 | | | | | |
-| T09 | | | | | |
-| T10 | | | | | |
-| T11 | | | | | |
-| T12 | | | | | |
-| T13 | | | | | |
-| T14 | | | | | |
-| T15 | | | | | |
-| T16 | | | | | |
-| T17 | | | | | |
-| T18 | | | | | |
-| T19 | | | | | |
-| T20 | | | | | |
 
 ### 5.4 Temuan awal
 
 | Kode | Temuan | Bukti |
 |---|---|---|
-| TA1 | `<isi>` | `<isi: kode N atau T>` |
-| TA2 | `<isi>` | `<isi>` |
-| TA3 | `<isi>` | `<isi>` |
+| TA1 | `Motor hanya muat sekitar 6 galon, sedangkan pesanan warung sekitar 15 galon, sehingga satu pesanan warung harus diantar bolak-balik 3 kali (6, 6, dan 3 galon).` | `N1-P1, N2-P2` |
+| TA2 | `Pesanan masuk lewat chat WhatsApp pemilik lalu diteruskan manual ke karyawan, sehingga bisa terlewat dan pelanggan menunggu tanpa kepastian.` | `N1-P2, N1-P3, N2-P5, N3-P1, N3-P3` |
+| TA3 | `Pesanan diantar sesuai urutan masuk tanpa dikumpulkan per area, sehingga karyawan beberapa kali kembali ke area yang sama.` | `N1-P5, N2-P2, N3-P4` |
