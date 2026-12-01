@@ -96,9 +96,9 @@ Semua yang ada di bawah judul ini adalah isianmu, dan hanya bagian ini yang dipe
 
 | Kode | Fitur Wajib (sama dengan README bagian 5) |
 |---|---|
-| FW1 | `<isi>` |
-| FW2 | `<isi>` |
-| FW3 | `<isi>` |
+| FW1 | `Daftar Pelanggan` |
+| FW2 | `Jadwal Antar` |
+| FW3 | `Catat Order Galon` |
 
 ### 5.2 Pohon masalah
 
@@ -106,25 +106,28 @@ Ganti label di bawah ini. Tambah node sesuai kebutuhan; jumlah di kerangka ini a
 
 ```mermaid
 flowchart TD
-    R["isi: masalah utama dengan kalimatmu"]
-    R --> A["1. isi"]
-    R --> B["2. isi"]
-    R --> C["3. isi"]
-    A --> A1["1.1 isi"]
-    A --> A2["1.2 isi"]
-    A1 --> A11["1.1.1 isi"]
-    B --> B1["2.1 isi"]
-    B --> B2["2.2 isi"]
-    B1 --> B11["2.1.1 isi"]
-    C --> C1["3.1 isi"]
-    C --> C2["3.2 isi"]
-    C1 --> C11["3.1.1 isi"]
+    R["Pemilik, karyawan antar, dan pelanggan depot rugi waktu dan kepastian setiap hari saat pesanan galon masuk lewat chat dan diantar langsung tanpa diatur, sehingga bisa terlewat dan melebihi muatan motor"]
+    R --> A["1. Pesanan lewat chat bisa terlewat"]
+    R --> B["2. Antar tanpa mengatur muatan dan area"]
+    R --> C["3. Pelanggan tidak tahu kapan galon tiba"]
+    A --> A1["1.1 Catat pelanggan di satu tempat"]
+    A --> A2["1.2 Catat setiap pesanan agar tidak hanya ada di chat"]
+    A1 --> A11["1.1.1 Simpan daftar pelanggan dengan nama, jenis, dan koordinat (FW1)"]
+    A2 --> A21["1.2.1 Simpan order dengan jumlah galon, tanggal, dan status menunggu (FW3)"]
+    B --> B1["2.1 Hitung muatan motor terhadap pesanan"]
+    B --> B2["2.2 Kumpulkan pesanan di area berdekatan"]
+    B1 --> B11["2.1.1 Hitung jumlah trip dari jumlah galon dan kapasitas 6 (FW2)"]
+    B2 --> B21["2.2.1 Urutkan kunjungan dari pelanggan terdekat (Bonus)"]
+    C --> C1["3.1 Tampilkan jadwal antar"]
+    C --> C2["3.2 Sampaikan perkiraan tiba"]
+    C1 --> C11["3.1.1 Tampilkan order per tanggal beserta jumlah trip (FW2)"]
+    C2 --> C21["3.2.1 Beri tahu pelanggan estimasi lewat chat (dikerjakan pemilik, di luar aplikasi)"]
 ```
 
 ### 5.3 Bukti setiap cabang tingkat 1
 
 | Cabang tingkat 1 | Bukti dari `01` |
 |---|---|
-| 1. `<isi>` | `<isi: kode N atau T, dan kejadiannya>` |
-| 2. `<isi>` | `<isi>` |
-| 3. `<isi>` | `<isi>` |
+| 1. `Pesanan lewat chat bisa terlewat` | `N1-P3 (pemilik lupa meneruskan pesanan ke karyawan hari ini); N2-P5 (chat pesanan tertumpuk dan baru diantar setelah pelanggan komplain); N3-P1 (pesan sejak pagi, galon tiba lewat jam makan siang). Ketiganya menceritakan kejadian yang sama` |
+| 2. `Antar tanpa mengatur muatan dan area` | `N2-P2 (pesanan warung 15 galon diantar 3 kali bolak-balik 6, 6, 3, dan kembali ke area yang sama karena pesanan tidak dikumpulkan); N1-P1 (motor hanya muat sekitar 6 galon, pesanan warung sekitar 15)` |
+| 3. `Pelanggan tidak tahu kapan galon tiba` | `N3-P4 (tidak ada jam pasti, harus chat lagi menanyakan posisi galon); N3-P5 (galon tiba saat tidak ada orang di rumah karena jam tiba tidak bisa diprediksi)` |
