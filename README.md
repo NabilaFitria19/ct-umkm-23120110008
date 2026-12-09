@@ -32,13 +32,13 @@ Salin dari bank studi kasus, lalu tulis ulang masalahnya dengan kalimatmu sendir
 
 Pilih satu jalur: **minimal 3 narasumber** atau **minimal 20 data transaksi**. Detail dan contoh ada di [`docs/01-data-lapangan.md`](docs/01-data-lapangan.md).
 
-Jalur yang saya pilih: `narasumber`
+Jalur yang saya pilih: `isi: narasumber`
 
 | Kode | Siapa (peran, tanpa nama) | Hubungan dengan kasus | Rencana (cara, minggu) | Realisasi |
 |---|---|---|---|---|
-| N1 | `Pemilik depot air isi ulang` | `Depot air isi ulang dengan layanan antar` | `Wawancara tatap muka, PTS−4` | `belum` |
-| N2 | `Kurir atau pegawai yang mengantar galon ke pelanggan` | `Pelaku langsung yang menjalani rute antar setiap hari` | `Wawancara tatap muka dan ikut mengamati satu sesi antar, PTS−4` | `belum` |
-| N3 | `Pelanggan langganan yang rutin dikirimi galon` | `Pengguna layanan yang merasakan jadwal dan keterlambatan antar` | `Wawancara singkat via chat atau tatap muka, PTS−3` | `belum` |
+| N1 | `Pemilik depot air isi ulang` | `Depot air isi ulang dengan layanan antar` | `Wawancara tatap muka, PTS−4` | `sudah` |
+| N2 | `Kurir atau pegawai yang mengantar galon ke pelanggan` | `Pelaku langsung yang menjalani rute antar setiap hari` | `Wawancara tatap muka dan ikut mengamati satu sesi antar, PTS−4` | `sudah` |
+| N3 | `Pelanggan langganan yang rutin dikirimi galon` | `Pengguna layanan yang merasakan jadwal dan keterlambatan antar` | `Wawancara singkat via chat atau tatap muka, PTS−3` | `sudah` |
 
 Kalau memilih jalur transaksi, isi satu baris saja: kode `T`, sumber catatan (misalnya buku nota pemilik), rencana pengambilan, realisasi.
 

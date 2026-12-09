@@ -128,44 +128,53 @@ Semua yang ada di bawah judul ini adalah isianmu, dan hanya bagian ini yang dipe
 
 | Kode | Pola | Hitungan ("x dari y") | Bukti | Akibat untuk desain |
 |---|---|---|---|---|
-| P1 | `<isi>` | `<isi>` | `<isi: kode N atau T>` | `<isi: FW, atribut, atau aturan>` |
-| P2 | `<isi>` | `<isi>` | `<isi>` | `<isi>` |
-| P3 | `<isi>` | `<isi>` | `<isi>` | `<isi>` |
+| P1 | `Pesanan diantar menurut urutan masuk (pesan langsung antar), tanpa dikumpulkan per area.` | `3 dari 3 narasumber menyebut urutan antar mengikuti urutan pesan. 1 dari 3 narasumber (N2) menceritakan akibatnya: kembali ke area yang sama karena pesanan tidak dikumpulkan.` | `N1-P5, N2-P1, N2-P2, N3-P4` | `FW2 mengurutkan order menurut `id` (urutan masuk). Bonus memakai `x` dan `y` pelanggan untuk mengurutkan kunjungan dengan nearest neighbor.` |
+| P2 | `Muatan motor ±6 galon lebih kecil daripada pesanan warung ±15 galon, sehingga pesanan warung dipecah menjadi beberapa trip.` | `2 dari 3 narasumber (N1, N2) menyebut batas ±6 galon. Pesanan warung 15 galon yang diceritakan N2 diantar dalam 3 trip (6, 6, 3), sesuai hitungan 15 ÷ 6 dibulatkan ke atas = 3.` | `N1-P1, N2-P2` | `Order menyimpan `jumlahGalon`. Pengaturan `kapasitasTrip` = 6 dipakai FW2 untuk memecah order menjadi trip. FW1 mencatat `jenis` pelanggan (rumah atau warung).` |
+| P3 | `Pesanan masuk lewat chat WhatsApp pemilik tanpa catatan terpusat, dan bisa terlewat saat diteruskan.` | `3 dari 3 narasumber menyebut pemesanan lewat chat manual. 3 dari 3 menceritakan 1 kejadian pesanan terlewat yang sama (hari ini), jadi buktinya satu kejadian, bukan tiga.` | `N1-P2, N1-P3, N2-P5, N3-P1, N3-P2` | `FW3 mencatat setiap pesanan sebagai Order dengan `status` menunggu. FW2 menampilkan semua order per `tanggalAntar` supaya tidak ada pesanan yang hanya ada di chat.` |
 
 ### 5.2 Model data
-
 Diagram (dianjurkan). Ganti nama entitas dan atribut:
 
 ```mermaid
 erDiagram
-    ENTITAS_A ||--o{ ENTITAS_B : "isi hubungan"
-    ENTITAS_A {
-        string kodeA PK
-        string atribut2
-        int atribut3
+   PELANGGAN {
+        string id PK "P01"
+        string nama "Warung A"
+        string jenis "rumah atau warung"
+        float x "koordinat, contoh 2"
+        float y "koordinat, contoh 0"
     }
-    ENTITAS_B {
-        string kodeB PK
-        string kodeA
-        date atribut3
+    ORDER {
+        string id PK "O01"
+        string pelangganId "P01"
+        date tanggalAntar "2026-12-05"
+        int jumlahGalon "15"
+        string status "menunggu atau selesai"
     }
+    PELANGGAN ||--o{ ORDER : memesan
 ```
 
 Hubungan antarentitas (satu kalimat): `<isi>`
 
 | Entitas | Atribut | Tipe | Contoh nilai | Dipakai oleh |
 |---|---|---|---|---|
-| `<isi>` | `<isi>` (PK) | `<isi>` | `<isi>` | `<isi: FW, Bonus, atau pola>` |
-| `<isi>` | `<isi>` | `<isi>` | `<isi>` | `<isi>` |
-| `<isi>` | `<isi>` | `<isi>` | `<isi>` | `<isi>` |
-| `<isi>` | `<isi>` (PK) | `<isi>` | `<isi>` | `<isi>` |
-| `<isi>` | `<isi>` | `<isi>` | `<isi>` | `<isi>` |
-| `<isi>` | `<isi>` | `<isi>` | `<isi>` | `<isi>` |
+| `PELANGGAN` | `id` (PK) | `teks` | `P01` | `FW1, FW3` |
+| `PELANGGAN` | `nama` | `teks` | `Warung A` | `FW1, FW2` |
+| `PELANGGAN` | `jenis` | `teks` | `Rumah` | `FW1, P2` |
+| `PELANGGAN` | `x` | `angka` | `2` | `FW1, Bonus, P1` |
+| `PELANGGAN` | `y` | `angka` | `0` | `FW1, Bonus, P1` |
+| `ORDER` | `id` (PK) | teks | `O01` | FW2, FW3, P1 |
+| `ORDER` | `pelangganId` | teks | `P01` | FW2, FW3, Bonus |
+| `ORDER` | `tanggalAntar` | tanggal | `2026-12-05` | FW2, FW3 |
+| `ORDER` | `jumlahGalon` | angka | `15` | FW2, FW3, P2 |
+| `ORDER` | `status` | teks | `menunggu` (pilihan: `menunggu`, `selesai`) | FW2, FW3, P3 |
+
 
 ### 5.3 Yang sengaja diabaikan
 
 | Hal | Alasan (tunjuk data, pola, atau FW) |
 |---|---|
-| `<isi>` | `<isi>` |
-| `<isi>` | `<isi>` |
-| `<isi>` | `<isi>` |
+| `Harga dan pembayaran (termasuk uang kembalian)` | `Tidak ada FW yang membaca harga, dan tiga cabang masalah di `02` adalah soal pesanan terlewat, muatan, dan kepastian jam tiba. N2 hanya menyebut mencari kembalian sebagai salah satu penyita waktu (N2-P4), bukan masalah utama.` |
+| `Peta jalan dan jarak tempuh sebenarnya` | `Bonus meminta nearest neighbor sederhana, jadi cukup jarak garis lurus dari `x` dan `y`. Data lapangan tidak memuat jarak jalan sebenarnya.` |
+| `Nomor telepon dan alamat lengkap pelanggan` | `Tidak dibaca FW mana pun, dan termasuk data pribadi yang tidak boleh ada di repo Public.` |
+| `Estimasi jam tiba per pesanan` | `Perkiraan waktu trip berbeda antarnarasumber (N1 menyebut sekitar 10 menit, N2 menyebut 15 sampai 20 menit untuk rumah dekat dan hampir 1 jam untuk warung), jadi belum cukup konsisten untuk dijadikan aturan. Tidak ada FW wajib yang membutuhkannya.` |

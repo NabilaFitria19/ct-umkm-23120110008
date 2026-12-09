@@ -146,30 +146,47 @@ Semua yang ada di bawah judul ini adalah isianmu, dan hanya bagian ini yang dipe
 
 | Fase | Jumlah entri | Kesalahan AI dikoreksi (kode entri) | Pilar CT yang tercakup |
 |---|---|---|---|
-| PTS | `<isi>` | `<isi: misalnya J02, J03, J05>` | `<isi: anjuran 3 pilar atau lebih>` |
-| PAS | `<isi>` | `<isi>` | `<isi>` |
+| PTS | `5` | `J01, J02, J03, J04, J05` | `Evaluation, Decomposition, Pattern Recognition, Abstraction, Algorithm Design` |
+| PAS | `0 (diisi setelah rilis v-pts)` | `-` | `-` |
 
 ### Fase PTS
 
 Salin blok di bawah ini untuk setiap entri. Nomori berurutan (J01, J02, dan seterusnya) dan lanjutkan nomornya di fase PAS.
 
-#### J01 · `<isi: judul singkat>`
+#### J01 · `Kasus No. 23 dikira milik orang lain`
 
-**Tanggal:** `<isi>`, minggu `<isi: misalnya PTS−4>`
+**Tanggal:** `25`, minggu `PTS−4`
 
-**Tujuan:** `<isi: apa yang ingin kamu dapatkan dan untuk file mana>`
+**Tujuan:** `Mengisi tabel nomor kasus, jenis UMKM, masalah, dan bonus di README bagian 2.`
 
 **Prompt:**
 
-> (tool AI: `<isi>`) `<isi: salin persis>`
+> (tool AI: `Claude`) `Buatkan Algorithm Design: Flowchart dan Pseudocode per Fitur Wajib`
 
-**Ringkasan jawaban AI:** `<isi: maksimal 5 kalimat>`
+**Ringkasan jawaban AI:** `I menulis flowchart Mermaid, pseudocode, dan kasus tepi untuk FW1 sampai FW3, ditambah uji tangan FW2. FW2 memecah pesanan menjadi trip dengan `kapasitasTrip` = 6, misalnya 15 galon menjadi [6, 6, 3].`
 
-**Penilaian saya:** `<isi: benar / salah / kurang>`
+**Penilaian saya:** `kurang`
 
-**Koreksi & alasan:** `<isi: jawaban yang benar, bukti pemeriksaan, dan file atau commit tempat koreksi dipakai>`
+**Koreksi & alasan:** `Contoh biasa lulus, tetapi pseudocode FW2 tidak menolak `kapasitasTrip` <= 0. Kalau nilainya 0, `muat` menjadi 0, `sisa` tidak berkurang, dan SELAMA tidak pernah berhenti. Bukti dari kode yang saya jalankan (dengan batas 100 putaran supaya tidak menggantung):`
 
-**Pilar CT:** `<isi: Decomposition / Pattern Recognition / Abstraction / Algorithm Design / Evaluation>`
+```js
+function pecahTrip(jumlahGalon, kapasitasTrip) {
+  const trip = [];
+  let sisa = jumlahGalon, putaran = 0;
+  while (sisa > 0 && putaran < 100) {
+    const muat = Math.min(kapasitasTrip, sisa);
+    trip.push(muat);
+    sisa -= muat;
+    putaran++;
+  }
+  return { putaran, jumlahTrip: trip.length };
+}
+console.log(pecahTrip(15, 0));
+```
+
+Output: `{ putaran: 100, jumlahTrip: 100 }`. Tanpa batas 100, perulangannya tak berujung. Jawaban yang benar: tolak `kapasitasTrip` <= 0 dengan galat di awal. Koreksi dipakai di 04-algorithm.md (keputusan baru di flowchart FW2, dua baris di pseudocode, dan kasus tepi K7).
+
+**Pilar CT:** `Algorithm Design`
 
 ### Fase PAS
 
