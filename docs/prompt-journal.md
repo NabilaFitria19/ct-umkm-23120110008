@@ -155,19 +155,102 @@ Salin blok di bawah ini untuk setiap entri. Nomori berurutan (J01, J02, dan sete
 
 #### J01 · `Kasus No. 23 dikira milik orang lain`
 
-**Tanggal:** `25`, minggu `PTS−4`
+**Tanggal:** `25 November 2026`, minggu `PTS−4`
 
 **Tujuan:** `Mengisi tabel nomor kasus, jenis UMKM, masalah, dan bonus di README bagian 2.`
 
 **Prompt:**
 
-> (tool AI: `Claude`) `Buatkan Algorithm Design: Flowchart dan Pseudocode per Fitur Wajib`
+> (tool AI: `Claude`) `Nomor kasus 23 | UMKM Depot air isi ulang | Antar galon ke pelanggan langganan tidak efisien | Pemilik, karyawan antar, dan pelanggan depot rugi waktu dan kepastian setiap hari saat pesanan galon masuk lewat chat dan diantar langsung tanpa diatur, sehingga bisa terlewat dan melebihi muatan motor | Urutkan rute antar (algoritma nearest neighbor sederhana)`
 
-**Ringkasan jawaban AI:** `I menulis flowchart Mermaid, pseudocode, dan kasus tepi untuk FW1 sampai FW3, ditambah uji tangan FW2. FW2 memecah pesanan menjadi trip dengan `kapasitasTrip` = 6, misalnya 15 galon menjadi [6, 6, 3].`
+**Ringkasan jawaban AI:** `AI mengisi tabel dengan data No. 23 dari spreadsheet. AI juga menyatakan bahwa No. 23 sudah terisi atas nama orang lain di kolom Regular, sehingga saya disarankan memilih kasus lain atau bertanya ke dosen.`
 
-**Penilaian saya:** `kurang`
+**Penilaian saya:** `salah`
 
-**Koreksi & alasan:** `Contoh biasa lulus, tetapi pseudocode FW2 tidak menolak `kapasitasTrip` <= 0. Kalau nilainya 0, `muat` menjadi 0, `sisa` tidak berkurang, dan SELAMA tidak pernah berhenti. Bukti dari kode yang saya jalankan (dengan batas 100 putaran supaya tidak menggantung):`
+**Koreksi & alasan:** `Saya membuka spreadsheet dan melihat baris No. 23. NIM di kolom Regular Class pada baris itu adalah 23120110008, sama dengan NIM saya dan nama repo `ct-umkm-23120110008`. Jadi baris itu adalah pendaftaran saya sendiri. Jawaban yang benar: No. 23 tetap kasus saya, tidak perlu pindah kasus. Koreksi ini dipakai di `README.md` bagian 2 (Nomor kasus: 23).`
+
+**Pilar CT:** `Evaluation`
+
+#### J02 · Akar pohon masalah memuat "bensin"
+
+**Tanggal:** `27 November 2026`, minggu `PTS−4?`
+
+**Tujuan:** Mendapat kerangka pohon masalah untuk `02-decomposition.md`.
+
+**Prompt:**
+
+> (tool AI: Claude) tugas yang perlu saya kumpulkan adalah seperti di gambar yang saya berikan. coba kamu bantu saya agar bisa segera saya kerjakan supaya sesuai dengan perintah
+
+**Ringkasan jawaban AI:** AI menyusun urutan pengerjaan file `docs/` dan contoh pohon masalah. Akar pohonnya berbunyi bahwa pemilik depot dan kurir rugi waktu dan bensin saat antar galon.
+
+**Penilaian saya:** salah
+
+**Koreksi & alasan:**
+Saya mencari kata "bensin" di jawaban N1, N2, dan N3 pada `01-data-lapangan.md` dengan Ctrl+F. Hasilnya 0 dari 3 narasumber, jadi kata itu karangan AI yang terdengar masuk akal. Jawaban yang benar: akar pohon hanya memuat hal yang terbukti di data, yaitu rugi waktu dan kepastian karena pesanan masuk lewat chat dan diantar tanpa diatur. Koreksi dipakai di `02-decomposition.md` (akar pohon) dan `README.md` bagian 2 (baris "kalimatku").
+
+**Pilar CT:** `Decomposition`
+
+#### J03 · N3-P3 salah dipakai sebagai bukti temuan
+
+**Tanggal:** `28 November 2026`, minggu `PTS−4`
+
+**Tujuan:** Menulis tiga temuan awal beserta kode bukti di `01-data-lapangan.md`.
+
+**Prompt:**
+
+> (tool AI: Claude) 5.4 Temuan awal | Kode | Temuan | Bukti | |---|---|---| | TA1 | `Motor hanya muat sekitar 6 galon, sedangkan pesanan warung sekitar 15 galon, sehingga satu pesanan warung diantar bolak-balik 3 kali (6, 6, dan 3 galon).` | `N1-P1, N2-P2` | | TA2 | `Pesanan masuk lewat chat WhatsApp pemilik lalu diteruskan manual ke karyawan, sehingga bisa terlewat dan pelanggan menunggu tanpa kepastian.` | `N1-P2, N1-P3, N2-P5, N3-P1, N3-P2` | | TA3 | `Pesanan diantar sesuai urutan masuk tanpa dikumpulkan per area, sehingga karyawan beberapa kali kembali ke area yang sama.` | `N1-P5, N2-P2, N3-P4` |
+
+**Ringkasan jawaban AI:** AI menulis tiga temuan: motor hanya muat sekitar 6 galon, pesanan lewat chat bisa terlewat saat diteruskan, dan pesanan diantar menurut urutan masuk. Untuk temuan kedua, AI memasukkan N3-P3 sebagai salah satu bukti.
+
+**Penilaian saya:** salah
+
+**Koreksi & alasan:**
+Saya membaca ulang jawaban asli N3-P3: pelanggan pernah kehabisan air terutama "kalau pas lupa nge-chat dari awal dan ngiranya bakal cepat sampai kayak biasanya". Isinya tentang pelanggan yang lupa memesan, bukan pesanan yang terlewat saat diteruskan pemilik, jadi tidak membuktikan temuan kedua. Jawaban yang benar: bukti TA2 adalah N1-P2, N1-P3, N2-P5, N3-P1, dan N3-P2 (N3-P3 dikeluarkan). Koreksi dipakai di `01-data-lapangan.md` (tabel temuan awal) dan `03-pattern-abstraction.md` (pola P3).
+
+**Pilar CT:** `Pattern Recognition`
+
+#### J04 · Atribut jarakKm tidak cukup untuk nearest neighbor
+
+**Tanggal:** `28 November 2026`, minggu `PTS−4`
+
+**Tujuan:** Menentukan atribut Pelanggan untuk Tantangan Bonus (urutkan rute antar dengan nearest neighbor).
+
+**Prompt:**
+
+> (tool AI: Claude) saya sudah bertanya kepada pemilik Az-Zam Water. berikut adalah jawaban dari pertanyaan yang kemarin kamu buat: 1. sistem antar galon yang cukup boros waktu, 2. Kurir sering salah alamat 3. Pesanan sering tertukar, 4. Banyak memakan waktu dan kurang efisien, 5. biasanya urutan antar pesanan adalah siapa yang duluan memesan. jadi sistem pengantarannya adalah pesan langsung antar
+
+**Ringkasan jawaban AI:** AI mencatat jawaban pemilik dengan kode N1-P1 sampai N1-P5 dan menyimpulkan kapasitas motor sebagai temuan penting. AI menyarankan atribut `jarakKm` pada Pelanggan untuk Bonus nearest neighbor.
+
+**Penilaian saya:** salah
+
+**Koreksi & alasan:**
+Nearest neighbor perlu jarak antarpelanggan, bukan hanya jarak ke depot. Contohnya depot (0, 0), pelanggan A (2, 0), dan pelanggan B (−2, 0). Keduanya berjarak 2 dari depot, tetapi A ke B berjarak 4. Saya menjalankan `node uji-jarak.js`:
+
+```js
+const jarak = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+console.log(jarak({ x: 2, y: 0 }, { x: -2, y: 0 }));
+```
+
+Output: `4`. Jawaban yang benar: simpan koordinat `x` dan `y` per pelanggan, lalu hitung jarak dari keduanya. Koreksi dipakai di `03-pattern-abstraction.md` (atribut `x` dan `y` di PELANGGAN) dan `04-algorithm.md`.
+
+**Pilar CT:** `Abstraction`
+
+#### J05 · Perulangan pecah trip tidak berhenti jika kapasitas 0
+
+**Tanggal:** `29 November 2026`, minggu `PTS−4`
+
+**Tujuan:** Menulis flowchart dan pseudocode FW1 sampai FW3 di `04-algorithm.md`.
+
+**Prompt:**
+
+> (tool AI: Claude) buatkan Algorithm Design: Flowchart dan Pseudocode per Fitur Wajib
+
+**Ringkasan jawaban AI:** AI menulis flowchart Mermaid, pseudocode, dan kasus tepi FW1 sampai FW3, ditambah uji tangan FW2. FW2 memecah pesanan menjadi trip dengan `kapasitasTrip` = 6, misalnya 15 galon menjadi [6, 6, 3]. Untuk contoh biasa hasilnya benar.
+
+**Penilaian saya:** kurang
+
+**Koreksi & alasan:**
+Pseudocode FW2 tidak menolak `kapasitasTrip` ≤ 0. Kalau nilainya 0, `muat` selalu 0, `sisa` tidak berkurang, dan SELAMA tidak pernah berhenti. Saya menjalankan `node uji-trip.js` (dengan batas 100 putaran supaya tidak menggantung):
 
 ```js
 function pecahTrip(jumlahGalon, kapasitasTrip) {
@@ -184,9 +267,11 @@ function pecahTrip(jumlahGalon, kapasitasTrip) {
 console.log(pecahTrip(15, 0));
 ```
 
-Output: `{ putaran: 100, jumlahTrip: 100 }`. Tanpa batas 100, perulangannya tak berujung. Jawaban yang benar: tolak `kapasitasTrip` <= 0 dengan galat di awal. Koreksi dipakai di 04-algorithm.md (keputusan baru di flowchart FW2, dua baris di pseudocode, dan kasus tepi K7).
+Output: `{ putaran: 100, jumlahTrip: 100 }`. Tanpa batas 100 perulangannya tak berujung. Jawaban yang benar: tolak `kapasitasTrip` ≤ 0 dengan galat di awal. Koreksi dipakai di `04-algorithm.md`: keputusan baru di flowchart FW2, dua baris di pseudocode, dan kasus tepi K7.
 
 **Pilar CT:** `Algorithm Design`
+
+
 
 ### Fase PAS
 
