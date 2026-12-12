@@ -69,10 +69,10 @@ Salin Fitur Wajib dari bank kasus **apa adanya**: setiap butir yang dipisah koma
 
 Status: **Belum** · **Sedang dikerjakan** · **Selesai** (berjalan di link live) · **Teruji** (lulus kasus uji di `docs/05-testing.md`).
 
-- [ ] **FW1** `<isi: butir pertama Fitur Wajib>` · Status: `Belum` · Kasus uji: `(diisi PAS−2)`
-- [ ] **FW2** `<isi: butir kedua>` · Status: `Belum` · Kasus uji: `(diisi PAS−2)`
-- [ ] **FW3** `<isi: butir ketiga>` · Status: `Belum` · Kasus uji: `(diisi PAS−2)`
-- [ ] **Bonus** `<isi: Tantangan Bonus, opsional>` · Status: `Belum` · Kasus uji: `(diisi PAS−2)`
+- [ ] **FW1** `Daftar pelanggan` · Status: `Belum` · Kasus uji: `(diisi PAS−2)`
+- [ ] **FW2** `Jadwal antar` · Status: `Belum` · Kasus uji: `(diisi PAS−2)`
+- [ ] **FW3** `Catat order galon` · Status: `Belum` · Kasus uji: `(diisi PAS−2)`
+- [ ] **Bonus** `Urutkan rute antar (algoritma nearest neighbor sederhana)` · Status: `Belum` · Kasus uji: `(diisi PAS−2)`
 
 Jumlah baris FW mengikuti jumlah butir di bank kasus; tambah atau hapus baris kalau jumlahnya bukan tiga. Tantangan Bonus opsional: menambah nilai PAS sampai 10 poin, dengan nilai akhir PAS maksimal 100. Bonus hanya dihitung kalau semua FW berjalan di link live. Centang kotak `[x]` hanya kalau status sudah **Teruji**, lalu ganti `(diisi PAS−2)` dengan kode kasus ujinya, misalnya `U01, U04`.
 
@@ -208,12 +208,12 @@ Semua angka adalah **batas bawah** ("minimal"), kecuali durasi video dan ukuran 
 
 | | |
 |---|---|
-| Tool AI yang saya pakai | `<isi: nama tool>` |
-| Saya pakai untuk | `<isi: misalnya menyusun pertanyaan wawancara, mengecek pseudocode, menulis kode awal FW2>` |
-| Tidak saya pakai untuk | `<isi: misalnya mengarang jawaban narasumber atau data transaksi>` |
-| Jumlah entri journal / kesalahan AI ditemukan | `<isi: misalnya 6 entri / 3 kesalahan>` |
+| Tool AI yang saya pakai | `Claude` |
+| Saya pakai untuk | `Memilih dan memeriksa kasus, menyusun pertanyaan wawancara, merapikan dan meringkas jawaban narasumber, menyusun draf pohon masalah, pola dan model data, flowchart dan pseudocode, serta kerangka prompt journal` |
+| Tidak saya pakai untuk | ` Mengarang jawaban narasumber, kutipan, atau data lapangan; semua jawaban N1 sampai N3 berasal dari wawancara saya sendir` |
+| Jumlah entri journal / kesalahan AI ditemukan | `5 entri / 5 kesalahan` |
 
-Pernyataan: `<isi: satu atau dua kalimatmu sendiri bahwa kamu memahami isi repo ini dan bisa menjelaskannya tanpa AI>`
+Pernyataan: `Saya memahami isi repo ini dan dapat menjelaskan alur data lapangan, pohon masalah, model data, dan algoritma FW1 sampai FW3 tanpa bantuan AI.`
 
 ## 12. Privasi
 
